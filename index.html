@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vantablack Asset | المنظومة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;900&display=swap');
+        
+        * { box-sizing: border-box; }
+
+        body { 
+            margin: 0; 
+            padding: 0;
+            background-color: #000; 
+            color: #fff; 
+            font-family: 'Cairo', sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* شاشة التحذير - تغطي الشاشة بالكامل */
+        #gatekeeper { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: #000; 
+            z-index: 9999; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px;
+            border: 10px solid #2a0000;
+        }
+        .warning-content { max-width: 600px; text-align: center; }
+        .warning-content h1 { color: #ff0000; font-size: clamp(1.5rem, 5vw, 2.5rem); margin-bottom: 20px; text-shadow: 0 0 15px #ff0000; }
+        .warning-content p { color: #666; line-height: 1.8; font-size: 1.1rem; margin-bottom: 30px; }
+        .btn-confirm { background: #4a0000; color: #fff; border: none; padding: 15px 50px; cursor: pointer; font-weight: bold; font-size: 1.2rem; transition: 0.4s; }
+        .btn-confirm:hover { background: #ff0000; box-shadow: 0 0 30px #ff0000; }
+
+        /* الهيدر - متجاوب */
+        .header { 
+            width: 100%; 
+            text-align: center; 
+            padding: 40px 10px;
+            background: linear-gradient(180deg, #0a0000 0%, #000 100%);
+        }
+        .brand { 
+            font-size: clamp(2rem, 10vw, 5rem); 
+            font-weight: 900; 
+            letter-spacing: clamp(5px, 2vw, 15px); 
+            color: #fff; 
+            margin: 0; 
+            text-transform: uppercase;
+        }
+        .slogan { 
+            color: #8b0000; 
+            font-size: clamp(0.9rem, 3vw, 1.3rem); 
+            font-style: italic; 
+            margin-top: 10px; 
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* حاوية النموذج - تأخذ مساحة الشاشة */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .main-ui { 
+            display: none; 
+            width: 100%;
+            max-width: 600px; 
+            background: rgba(10, 0, 0, 0.5);
+            padding: 40px;
+            border-right: 3px solid #4a0000;
+            opacity: 0; 
+            transition: opacity 1s; 
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 18px; 
+            margin: 12px 0 20px; 
+            background: #050505; 
+            border: 1px solid #1a1a1a; 
+            color: #fff; 
+            border-radius: 0; 
+            font-size: 1rem;
+        }
+        input:focus { border-color: #8b0000; background: #0a0000; }
+
+        .label { color: #8b0000; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
+        .action-btn { 
+            width: 100%; 
+            padding: 22px; 
+            background: #4a0000; 
+            color: #fff; 
+            border: none; 
+            font-weight: 900; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .action-btn:hover { background: #8b0000; }
+
+        /* شاشة النجاح */
+        #success { 
+            display: none; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+            text-align: center; 
+            z-index: 10000;
+        }
+        .otp-box { font-family: monospace; font-size: clamp(1.5rem, 8vw, 3rem); color: #fff; border: 2px dashed #4a0000; padding: 25px; margin: 25px 0; background: #050505; letter-spacing: 5px; }
+
+        @media (max-width: 480px) {
+            .main-ui { padding: 20px; }
+            .header { padding: 30px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gatekeeper">
+        <div class="warning-content">
+            <h1>SECURITY BREACH WARNING</h1>
+            <p>دخولك إلى Vantablack Asset يضعك تحت طائلة الالتزام الكامل ببروتوكولاتنا السرية. أنت الآن تتنازل عن كافة حقوقك السابقة بمجرد الضغط أدناه.</p>
+            <button class="btn-confirm" onclick="initiate()">I ACCEPT / ENTER</button>
+        </div>
+    </div>
+
+    <div class="header">
+        <h1 class="brand">VANTABLACK ASSET</h1>
+        <div class="slogan">The Vault of Sight, Locked in Night.</div>
+    </div>
+
+    <div class="container">
+        <form id="asset-form" action="https://formspree.io/f/YOUR_ID_HERE" method="POST" style="width: 100%; display: flex; justify-content: center;">
+            <div class="main-ui" id="main-ui">
+                <span class="label">Identity Name</span>
+                <input type="text" name="الاسم" id="fullName" placeholder="الاسم الثلاثي..." required>
+                
+                <span class="label">Biological Age</span>
+                <input type="number" name="السن" id="age" placeholder="العمر..." required>
+                
+                <span class="label">National ID (Encrypted)</span>
+                <input type="text" name="الرقم القومي" placeholder="الرقم القومي بالكامل..." required>
+                
+                <span class="label">Residential Sector</span>
+                <input type="text" name="العنوان" placeholder="محل الإقامة..." required>
+                
+                <span class="label">Gender Classification</span>
+                <select name="الجنس">
+                    <option value="ذكر">ذكر (Male)</option>
+                    <option value="أنثى">أنثى (Female)</option>
+                </select>
+
+                <button type="button" class="action-btn" onclick="processData()">AUTHENTICATE DATA</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="success">
+        <h2 id="welcome" style="color: #ff0000; font-size: 2.5rem;"></h2>
+        <p style="color: #666;">Data successfully integrated into the Vantablack Core.</p>
+        <p>YOUR UNIQUE OTP CODE:</p>
+        <div class="otp-box" id="otp-val"></div>
+        <p>SYSTEM ACCESS PASSWORD:</p>
+        <div style="color: #8b0000; font-weight: bold; font-size: 1.2rem;" id="pass-val"></div>
+    </div>
+
+    <script>
+        function initiate() {
+            document.getElementById('gatekeeper').style.display = 'none';
+            const ui = document.getElementById('main-ui');
+            ui.style.display = 'block';
+            setTimeout(() => ui.style.opacity = '1', 50);
+        }
+
+        function generateOTP() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let otp = '';
+            for(let i=0; i<8; i++) otp += chars.charAt(Math.floor(Math.random() * chars.length));
+            return otp.match(/.{1,4}/g).join('-'); // شكلها كأنه كود تفعيل
+        }
+
+        function generatePass() {
+            const charset = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*";
+            let retVal = "";
+            for (let i = 0; i < 8; ++i) retVal += charset.charAt(Math.floor(Math.random() * charset.length));
+            return retVal;
+        }
+
+        function processData() {
+            const nameField = document.getElementById('fullName').value;
+            if(!nameField) return alert('برجاء إدخال الهوية كاملة');
+            
+            const first = nameField.split(' ')[0];
+            const otp = generateOTP();
+            const pass = generatePass();
+
+            const form = document.getElementById('asset-form');
+            const formData = new FormData(form);
+            formData.append('OTP_Code', otp);
+            formData.append('Secret_Password', pass);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            }).then(() => {
+                document.getElementById('success').style.display = 'flex';
+                document.getElementById('welcome').innerText = `WELCOME, ${first}`;
+                document.getElementById('otp-val').innerText = otp;
+                document.getElementById('pass-val').innerText = pass;
+            });
+        }
+    </script>
+</body>
+</html>
